@@ -1,7 +1,10 @@
 {
   "name": "المعارك الحربية الإسلامية",
   "short_name": "المعارك الإسلامية",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
+  "lang": "ar",
+  "dir": "rtl",
   "display": "standalone",
   "background_color": "#0a0e1a",
   "theme_color": "#0a0e1a",

@@ -6,7 +6,15 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192x192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512x512.png">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="أطلس تفاعلي لخمس عشرة معركة إسلامية كبرى مرتبة زمنيًا: الأسباب والأحداث والخطط والخرائط التكتيكية والدروس، مع راوٍ صوتي بالعربية والإنجليزية.">
+<meta name="theme-color" content="#0a0e1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="أطلس المعارك الإسلامية الكبرى">
+<meta property="og:description" content="أطلس تفاعلي لخمس عشرة معركة إسلامية كبرى مع خرائط تكتيكية وراوٍ صوتي.">
+<meta property="og:url" content="https://battles.elwazir.org/">
+<meta property="og:image" content="https://battles.elwazir.org/icons/icon-512x512.png">
+<meta property="og:locale" content="ar_AR">
 <title>أطلس المعارك الإسلامية الكبرى</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
@@ -203,7 +211,7 @@ footer{background:var(--em);color:rgba(251,244,228,.6);text-align:center;padding
   <div id="modal">
     <div class="modal-handle"></div>
     <div class="modal-hdr">
-      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <button class="modal-close" onclick="closeModalDirect()" aria-label="إغلاق">✕</button>
       <div id="mEpoch" class="modal-epoch"></div>
       <h2 id="mTitle" class="modal-title"></h2>
       <span id="mTitleEn" class="modal-title-en"></span>
@@ -272,7 +280,7 @@ function scrollToCard(id){document.getElementById('bc-'+id)?.scrollIntoView({beh
 function buildCards(){
   const list=document.getElementById('battlesList');
   list.innerHTML=BATTLES.map(b=>`
-<div class="battle-card" id="bc-${b.id}" onclick="openModal(${b.id})">
+<div class="battle-card" id="bc-${b.id}" role="button" tabindex="0" onclick="openModal(${b.id})" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openModal(${b.id})}">
   <div class="card-stripe" style="background:${b.color}"></div>
   <div class="card-minimap">${MM[b.id]||''}</div>
   <div class="card-body">
