@@ -23,3 +23,8 @@ index.html?battle=13
 - `script.js` - الكروت، البحث، التفاصيل، الخرائط SVG، والراوي الصوتي.
 - `data.js` - بيانات المعارك والخرائط النصية المستخرجة من ملفات المصدر.
 - `output/playwright/` - لقطات فحص بصري محلية.
+
+## Hosting
+
+- Live: https://battles.elwazir.org/ (self-hosted). Deploy with `scripts/deploy_elwazir.sh`.
+- GitHub Pages deployment is unchanged.
